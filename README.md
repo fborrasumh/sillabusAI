@@ -4,7 +4,16 @@
 
 **Aplicación:** https://fborrasumh.github.io/sillabusAI/ · **Idiomas de la interfaz:** español (por defecto), inglés y portugués de Brasil (`?lang=en`, `?lang=pt`).
 
-Genera la **guía docente** de una asignatura universitaria con el documento, el vocabulario y las normas del país: guía docente (España), ficha da unidade curricular (Portugal), programa de asignatura (México, Argentina, Chile), syllabus (Colombia), sílabo (Perú) o plano de ensino (Brasil). El **modo genérico** sirve para cualquier país o institución y no cita ninguna normativa. Es un único fichero (`index.html`) sin servidor; funciona con la clave de OpenAI, Google Gemini o Anthropic Claude de cada persona.
+Genera la **guía docente** de una asignatura universitaria con el documento, el vocabulario y las normas del país: guía docente (España, Andorra), ficha da unidade curricular (Portugal), programa de asignatura (México, Argentina, Chile, Centroamérica, el Caribe, Bolivia, Paraguay, Uruguay, Venezuela), syllabus (Colombia), sílabo (Perú, Ecuador) o plano de ensino (Brasil). El **modo genérico** sirve para cualquier país o institución y no cita ninguna normativa. Es un único fichero (`index.html`) sin servidor; funciona con la clave de OpenAI, Google Gemini o Anthropic Claude de cada persona.
+
+## Novedades de la versión 3.1
+
+- **Todos los países iberoamericanos.** Se añaden Andorra, Bolivia, Costa Rica, Cuba, Ecuador, El Salvador, Guatemala, Honduras, Nicaragua, Panamá, Paraguay, República Dominicana, Uruguay y Venezuela, cada uno con su documento, sistema de créditos u horas, escala de calificación y recuperación habituales (editables).
+- **Nivel de formación:** técnico o tecnológico, grado (licenciatura o ingeniería), posgrado o doctorado. En el nivel técnico-tecnológico los asistentes orientan los resultados al desempeño profesional y a la práctica.
+- **Régimen de tres cuatrimestres** en el periodo (1.º, 2.º o 3.º cuatrimestre de 3), además de semestres y asignaturas anuales.
+- **Modelo educativo y lineamientos de la institución:** se suben en PDF, Word o texto (o se pegan) y todos los asistentes los aplican en metodología, evaluación, terminología y apartados. Se conservan al preparar otra asignatura.
+
+Gracias a la propuesta recibida desde Ecuador, que pedía el país, los niveles técnico-tecnológico y de licenciaturas e ingenierías, y la carga del modelo educativo propio.
 
 ## Novedades de la versión 3.0.1
 
@@ -48,7 +57,7 @@ Las guías y la clave se guardan solo en el navegador (IndexedDB y `localStorage
 
 ## Cómo citar
 
-Borrás Rocher, F. (2026). *SyllabusAI* (versión 3.0.1) [Software]. Universidad Miguel Hernández de Elche. https://doi.org/10.5281/zenodo.21423173
+Borrás Rocher, F. (2026). *SyllabusAI* (versión 3.1.0) [Software]. Universidad Miguel Hernández de Elche. https://doi.org/10.5281/zenodo.21423173
 
 El DOI es el de concepto y apunta siempre a la última versión. Forma parte del catálogo [Herramientas IA para la academia](https://fborrasumh.github.io/ia/).
 
