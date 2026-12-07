@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; media-src blob: data:; connect-src https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.openalex.org https://api.crossref.org; worker-src blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Fernando Borrás Rocher">
-<meta name="description" content="Genera la guía docente, el sílabo, el programa de asignatura o el plano de ensino de una asignatura universitaria según el país (España, Portugal, México, Brasil, Argentina, Colombia, Chile, Perú) o en modo genérico, con documento oficial citado literalmente, alineamiento comprobado por código y bibliografía verificada.">
+<meta name="description" content="Genera la guía docente, el sílabo, el programa de asignatura o el plano de ensino de una asignatura universitaria según el país (España, Portugal y los países de Iberoamérica: México, Brasil, Argentina, Colombia, Chile, Perú, Ecuador, Bolivia, Cuba, Centroamérica, el Caribe, Paraguay, Uruguay, Venezuela…) o en modo genérico, con el modelo educativo de tu institución, con documento oficial citado literalmente, alineamiento comprobado por código y bibliografía verificada.">
 <title>SyllabusAI · Guías docentes, sílabos y planos de ensino para cualquier país</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -587,7 +587,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
           <div class="field" id="boxHoras"><label for="fHorasTot" data-i18n="a.horastot">Carga horaria total (h)</label><input type="number" id="fHorasTot" min="1" max="2000" step="1"></div>
         </div>
         <label class="fa-chk" style="margin:-4px 0 14px"><input type="checkbox" id="fModoHoras"> <span data-i18n="a.modohoras">Expresar la carga en horas (no en créditos)</span></label>
-        <div class="field"><span class="lab" data-i18n="a.curso">Curso</span><div class="seg" data-f="curso"></div></div>
+        <div class="field"><span class="lab" data-i18n="a.nivel">Nivel de formación</span><div class="seg" data-f="nivel"></div></div>
+        <div class="field" id="boxCurso"><span class="lab" data-i18n="a.curso">Curso</span><div class="seg" data-f="curso"></div></div>
         <div class="field"><span class="lab" data-i18n="a.tipo">Carácter</span><div class="seg" data-f="tipo"></div></div>
         <div class="field"><span class="lab" data-i18n="a.periodo">Periodo</span><div class="seg" data-f="periodo"></div></div>
         <div class="field" style="margin-bottom:0"><span class="lab" data-i18n="a.modalidad">Modalidad</span><div class="seg" data-f="modalidad"></div></div>
@@ -599,7 +600,7 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
           <div class="grid3">
             <div class="field"><label for="fHc" data-i18n="a.hc">Horas por crédito</label><input type="number" id="fHc" min="1" max="60"></div>
             <div class="field"><label for="fPct" data-i18n="a.pct">% con docente</label><input type="number" id="fPct" min="0" max="100"></div>
-            <div class="field"><label for="fSem" data-i18n="a.sem">Semanas por semestre</label><input type="number" id="fSem" min="1" max="30"></div>
+            <div class="field"><label for="fSem" data-i18n="a.sem">Semanas por periodo</label><input type="number" id="fSem" min="1" max="30"></div>
           </div>
           <div class="grid2">
             <div class="field"><label for="fCredNombre" data-i18n="a.credn">Nombre de los créditos</label><input type="text" id="fCredNombre"></div>
@@ -618,6 +619,15 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
           <div class="field" id="boxEmenta"><label for="fEmenta"><span id="ementaLbl"></span> <small data-i18n="a.ementa.s">(texto oficial, se reproduce sin cambios)</small></label><textarea id="fEmenta" style="min-height:90px"></textarea></div>
           <div class="field" style="margin-bottom:0"><label for="fOficiales" data-i18n="a.ofic.l">Competencias o resultados oficiales, con sus códigos</label><textarea id="fOficiales" style="min-height:140px"></textarea>
             <p class="help" data-i18n="a.ofic.h">Una por línea, con su código delante («CE12 - …»). Los asistentes elegirán las pertinentes y las citarán literalmente; el código lo comprueba.</p></div>
+        </div>
+      </details>
+      <details class="acc" id="accLin">
+        <summary><span class="ai"><svg class="i"><use href="#i-book"/></svg></span><span><b data-i18n="a.lin">Modelo educativo y lineamientos de tu institución</b><small data-i18n="a.lin.s">Opcional · metodologías, evaluación y normas propias: la IA las aplica en toda la guía</small></span><svg class="i chev"><use href="#i-down"/></svg></summary>
+        <div class="inner">
+          <div class="field"><label for="fLineamientos" data-i18n="a.lin.l">Texto del modelo educativo o de los lineamientos</label><textarea id="fLineamientos" style="min-height:140px"></textarea>
+            <p class="help" data-i18n="a.lin.h">Sube un PDF, Word o texto, o pega el contenido. Cada asistente lo recibe (hasta 12 000 caracteres) con correos y teléfonos enmascarados, y se conserva al preparar otra asignatura.</p></div>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="a.lin.btn">Subir documento</span><input type="file" id="fileLin" accept=".pdf,.docx,.txt,.md" hidden></label>
+          <span class="help" id="linMsg" style="margin-left:8px"></span>
         </div>
       </details>
       <details class="acc" id="accIdent">
@@ -1538,6 +1548,68 @@ const csvDe = (cab, filas) => '\ufeff' + [cab, ...filas].map(f => f.map(csvq).jo
 const I18N = {
   en: {
 "title": "SyllabusAI · Course syllabi for any country",
+"a.nivel": "Level of study",
+"a.lin": "Your institution’s educational model and guidelines",
+"a.lin.s": "Optional · its own teaching methods, assessment and rules: the AI applies them throughout the syllabus",
+"a.lin.l": "Text of the educational model or guidelines",
+"a.lin.h": "Upload a PDF, Word or text file, or paste the content. Every assistant receives it (up to 12,000 characters) with emails and phone numbers masked, and it is kept when you prepare another course.",
+"a.lin.btn": "Upload document",
+"Técnico o tecnológico": "Technical or technological",
+"Grado, licenciatura o ingeniería": "Bachelor’s or engineering degree",
+"1.er cuatrimestre (de 3)": "4-month term 1 (of 3)",
+"2.º cuatrimestre (de 3)": "4-month term 2 (of 3)",
+"3.er cuatrimestre (de 3)": "4-month term 3 (of 3)",
+"Leído: {0} ({1} caracteres). Solo se enviarán los primeros 12 000: deja lo esencial.": "Read: {0} ({1} characters). Only the first 12,000 will be sent: keep what matters most.",
+"Leído: {0} ({1} caracteres).": "Read: {0} ({1} characters).",
+"Lineamientos de la institución (opcional)": "Institutional guidelines (optional)",
+"Panamá": "Panama",
+"República Dominicana": "Dominican Republic",
+"Memoria o plan de estudios acreditado del título": "Accredited degree report or study plan",
+"Plan de estudio y programa de la disciplina": "Study plan and subject-area programme",
+"Proyecto de carrera aprobado por el CES (perfil de egreso y resultados de aprendizaje)": "Degree project approved by the CES (graduate profile and learning outcomes)",
+"Ecuador · resultados de aprendizaje del perfil de egreso (CES)": "Ecuador · graduate-profile learning outcomes (CES)",
+"Cuba · objetivos y sistema de conocimientos, habilidades y valores": "Cuba · objectives and system of knowledge, skills and values",
+"La Universitat d’Andorra usa créditos ECTS (25–30 horas de trabajo del estudiante por crédito).": "The Universitat d’Andorra uses ECTS credits (25–30 hours of student work per credit).",
+"El valor del crédito y la carga horaria los fija cada universidad (sistema CEUB o reglamento propio de las privadas). Aquí 1 crédito = 16 horas con docente más 16 autónomas: ajústalo a tu plan.": "Each university sets the credit value and workload (CEUB system or private universities’ own rules). Here 1 credit = 16 teacher-led hours plus 16 independent hours: adjust it to your plan.",
+"Convenio de CONARE (1976): 1 crédito equivale a 3 horas semanales de trabajo del estudiante durante 15 semanas (45 h), incluidas las clases. Muchas universidades privadas organizan el año en tres cuatrimestres.": "CONARE agreement (1976): 1 credit equals 3 hours of student work per week for 15 weeks (45 h), classes included. Many private universities split the year into three four-month terms.",
+"En Cuba la asignatura se expresa en horas lectivas (fondo de tiempo del plan de estudio), no en créditos. Revisa las horas con el plan del proceso docente de tu carrera.": "In Cuba a course is expressed in teaching hours (the study plan’s time allocation), not credits. Check the hours against your degree’s teaching plan.",
+"Reglamento de Régimen Académico (CES): 1 crédito equivale a 48 horas de actividad del estudiante, repartidas entre aprendizaje en contacto con el docente, práctico-experimental y autónomo. Hay al menos dos periodos académicos ordinarios al año.": "Academic Regime Regulation (CES): 1 credit equals 48 hours of student activity, split between teacher-contact, practical-experimental and independent learning. There are at least two ordinary academic terms a year.",
+"Ley de Educación Superior: 1 unidad valorativa (UV) equivale como mínimo a 20 horas de trabajo atendidas por un docente en un ciclo de 16 semanas. Aquí se suman 20 horas autónomas: ajústalo si tu institución solo cuenta las atendidas.": "Higher Education Act: 1 unidad valorativa (UV) equals at least 20 hours of teacher-led work in a 16-week cycle. Here 20 independent hours are added: adjust it if your institution only counts teacher-led hours.",
+"En la USAC, 1 crédito equivale a 16 horas de teoría o 32 de práctica. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.": "At USAC, 1 credit equals 16 hours of theory or 32 of practice. Here 16 independent hours are added: adjust it to your university.",
+"Normas Académicas de la Educación Superior: 1 unidad valorativa equivale a 1 hora semanal de actividad académica durante 15 semanas. Aquí se suman 15 horas autónomas: ajústalo a tu institución.": "Higher Education Academic Rules: 1 unidad valorativa equals 1 hour of academic activity per week for 15 weeks. Here 15 independent hours are added: adjust it to your institution.",
+"El valor del crédito lo fija el reglamento de cada universidad. Aquí 1 crédito = 15 horas con docente más 15 autónomas: ajústalo a tu plan.": "Each university’s regulations set the credit value. Here 1 credit = 15 teacher-led hours plus 15 independent hours: adjust it to your plan.",
+"En la Universidad de Panamá, 1 crédito equivale a 16 horas teóricas o 32–48 de laboratorio por periodo. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.": "At the Universidad de Panamá, 1 credit equals 16 theory hours or 32–48 lab hours per term. Here 16 independent hours are added: adjust it to your university.",
+"Los planes suelen expresar la carga en horas reloj; el Sistema Nacional de Créditos Académicos (SNCA-PY) está en implantación. Ajusta la carga a tu plan de estudios.": "Study plans usually express workload in clock hours; the National Academic Credit System (SNCA-PY) is being rolled out. Adjust the workload to your study plan.",
+"Reglamento del MESCyT: 1 crédito equivale a 15 horas de docencia teórica, 30 de prácticas supervisadas o 45 de trabajo independiente. Aquí se cuentan 15 h con docente y 30 autónomas. Muchas universidades organizan el año en cuatrimestres.": "MESCyT regulation: 1 credit equals 15 hours of theory teaching, 30 of supervised practice or 45 of independent work. Here 15 teacher-led hours and 30 independent hours are counted. Many universities split the year into four-month terms.",
+"Ordenanza de Estudios de Grado de la Udelar: 1 crédito equivale a 15 horas de trabajo estudiantil (clases o actividad equivalente más estudio personal).": "Udelar Undergraduate Studies Ordinance: 1 credit equals 15 hours of student work (classes or equivalent activity plus personal study).",
+"La unidad crédito (UC) suele equivaler a 1 hora semanal de teoría (o 2–4 de práctica) durante el lapso académico. Aquí se suman las horas autónomas: ajústalo a tu universidad.": "A unidad crédito (UC) usually equals 1 hour of theory per week (or 2–4 of practice) over the academic term. Here independent hours are added: adjust it to your university.",
+"0 a 10; aprobado con 5": "0 to 10; pass mark 5",
+"0 a 100; aprobado con 51": "0 to 100; pass mark 51",
+"0 a 10; aprobado con 7,0": "0 to 10; pass mark 7.0",
+"2 a 5; aprobado con 3 (5 Excelente, 4 Bien, 3 Aprobado, 2 Desaprobado)": "2 to 5; pass mark 3 (5 Excellent, 4 Good, 3 Pass, 2 Fail)",
+"0 a 10; nota mínima de aprobación según el reglamento de la IES (habitualmente 7)": "0 to 10; pass mark set by each institution’s regulations (usually 7)",
+"0 a 10; nota mínima de aprobación según el reglamento (habitualmente 6,0)": "0 to 10; pass mark set by the regulations (usually 6.0)",
+"0 a 100; aprobado con 61 puntos": "0 to 100; pass mark 61 points",
+"0 a 100 %; nota mínima de aprobación según la institución (habitualmente entre 60 y 70 %)": "0 to 100%; pass mark set by the institution (usually between 60 and 70%)",
+"0 a 100; aprobado con 60": "0 to 100; pass mark 60",
+"A (91–100), B (81–90), C (71–80), D (61–70) y F; nota mínima de promoción según la carrera (D o C)": "A (91–100), B (81–90), C (71–80), D (61–70) and F; minimum pass grade depends on the programme (D or C)",
+"1 a 5; aprobado con 2 (habitualmente un 60 % de rendimiento)": "1 to 5; pass mark 2 (usually 60% achievement)",
+"0 a 100 con letras (A, B, C, D, F); nota mínima de aprobación según el reglamento académico": "0 to 100 with letters (A, B, C, D, F); pass mark set by the academic regulations",
+"Udelar: escala conceptual (Aceptable, Bueno, Muy bueno, Excelente; aprobado desde Aceptable), equivalente a 3–12 en la antigua escala de 0 a 12": "Udelar: descriptive scale (Acceptable, Good, Very good, Excellent; pass from Acceptable), equivalent to 3–12 on the former 0–12 scale",
+"0 a 20 (o 1 a 20); aprobado con 10 (según la institución)": "0 to 20 (or 1 to 20); pass mark 10 (depending on the institution)",
+"Evaluación de recuperación": "Resit assessment",
+"Segundo turno del examen final o segunda instancia (según la universidad)": "Second sitting of the final exam or second-instance exam (depending on the university)",
+"Prueba de ampliación (con nota final de 6,0 o 6,5)": "Extension test (with a final grade of 6.0 or 6.5)",
+"Examen de recuperación": "Resit exam",
+"Examen de reposición, según el reglamento": "Make-up exam, as set by the regulations",
+"Exámenes de recuperación": "Resit exams",
+"Segunda convocatoria o examen especial, según el reglamento": "Second sitting or special exam, as set by the regulations",
+"Examen de rehabilitación, según el reglamento": "Rehabilitation exam, as set by the regulations",
+"Examen final en segunda o tercera oportunidad, o extraordinario": "Final exam at the second or third opportunity, or extraordinary exam",
+"La que prevea el reglamento académico de la universidad": "As set by the university’s academic regulations",
+"Examen, si no se aprueba o exonera el curso": "Exam, if the course is not passed or exempted",
+"Examen de reparación, si el reglamento lo prevé": "Repair exam, if the regulations provide for it",
+"Asistencia mínima según el reglamento de la IES": "Minimum attendance as set by the institution’s regulations",
 "hero.eyebrow": "University course design · Spain, Portugal, Latin America and generic mode",
 "hero.h1": "Your course syllabus, <em>following your country’s rules</em>",
 "hero.lede": "Choose the country (or generic mode), describe the course and seven AI assistants draft the document with the vocabulary, credits, grading scale and resit rules of your system. Then the code checks alignment, hours, official codes and the bibliography.",
@@ -1892,7 +1964,7 @@ const I18N = {
 "a.norma.s": "Country values, editable: hours per credit, scale, resits and attendance",
 "a.hc": "Hours per credit",
 "a.pct": "% with the teacher",
-"a.sem": "Weeks per semester",
+"a.sem": "Weeks per term",
 "a.credn": "Credit name",
 "a.maxpeso": "Maximum weight of one task (%)",
 "a.escala": "Grading scale",
@@ -1956,6 +2028,71 @@ const I18N = {
 },
   pt: {
 "title": "SyllabusAI · Planos de ensino e programas para qualquer país",
+"a.nivel": "Nível de formação",
+"a.lin": "Modelo educacional e diretrizes da sua instituição",
+"a.lin.s": "Opcional · metodologias, avaliação e normas próprias: a IA as aplica em todo o documento",
+"a.lin.l": "Texto do modelo educacional ou das diretrizes",
+"a.lin.h": "Envie um PDF, Word ou texto, ou cole o conteúdo. Cada assistente o recebe (até 12.000 caracteres) com e-mails e telefones mascarados, e ele é mantido ao preparar outra disciplina.",
+"a.lin.btn": "Enviar documento",
+"Técnico o tecnológico": "Técnico ou tecnológico",
+"Grado, licenciatura o ingeniería": "Graduação (bacharelado, licenciatura ou engenharia)",
+"1.er cuatrimestre (de 3)": "1.º quadrimestre (de 3)",
+"2.º cuatrimestre (de 3)": "2.º quadrimestre (de 3)",
+"3.er cuatrimestre (de 3)": "3.º quadrimestre (de 3)",
+"Leído: {0} ({1} caracteres). Solo se enviarán los primeros 12 000: deja lo esencial.": "Lido: {0} ({1} caracteres). Só os primeiros 12.000 serão enviados: deixe o essencial.",
+"Leído: {0} ({1} caracteres).": "Lido: {0} ({1} caracteres).",
+"Lineamientos de la institución (opcional)": "Diretrizes da instituição (opcional)",
+"Panamá": "Panamá",
+"Paraguay": "Paraguai",
+"República Dominicana": "República Dominicana",
+"Uruguay": "Uruguai",
+"Memoria o plan de estudios acreditado del título": "Memória ou plano de estudos acreditado do curso",
+"Plan de estudio y programa de la disciplina": "Plano de estudos e programa da disciplina",
+"Proyecto de carrera aprobado por el CES (perfil de egreso y resultados de aprendizaje)": "Projeto de curso aprovado pelo CES (perfil do egresso e resultados de aprendizagem)",
+"Ecuador · resultados de aprendizaje del perfil de egreso (CES)": "Equador · resultados de aprendizagem do perfil do egresso (CES)",
+"Cuba · objetivos y sistema de conocimientos, habilidades y valores": "Cuba · objetivos e sistema de conhecimentos, habilidades e valores",
+"Ecuador": "Equador",
+"La Universitat d’Andorra usa créditos ECTS (25–30 horas de trabajo del estudiante por crédito).": "A Universitat d’Andorra usa créditos ECTS (25–30 horas de trabalho do estudante por crédito).",
+"El valor del crédito y la carga horaria los fija cada universidad (sistema CEUB o reglamento propio de las privadas). Aquí 1 crédito = 16 horas con docente más 16 autónomas: ajústalo a tu plan.": "Cada universidade fixa o valor do crédito e a carga horária (sistema CEUB ou regulamento próprio das privadas). Aqui 1 crédito = 16 horas com docente mais 16 autônomas: ajuste ao seu plano.",
+"Convenio de CONARE (1976): 1 crédito equivale a 3 horas semanales de trabajo del estudiante durante 15 semanas (45 h), incluidas las clases. Muchas universidades privadas organizan el año en tres cuatrimestres.": "Convênio do CONARE (1976): 1 crédito equivale a 3 horas semanais de trabalho do estudante durante 15 semanas (45 h), incluídas as aulas. Muitas universidades privadas organizam o ano em três quadrimestres.",
+"En Cuba la asignatura se expresa en horas lectivas (fondo de tiempo del plan de estudio), no en créditos. Revisa las horas con el plan del proceso docente de tu carrera.": "Em Cuba a disciplina é expressa em horas letivas (fundo de tempo do plano de estudos), não em créditos. Confira as horas com o plano do processo docente do seu curso.",
+"Reglamento de Régimen Académico (CES): 1 crédito equivale a 48 horas de actividad del estudiante, repartidas entre aprendizaje en contacto con el docente, práctico-experimental y autónomo. Hay al menos dos periodos académicos ordinarios al año.": "Regulamento de Regime Acadêmico (CES): 1 crédito equivale a 48 horas de atividade do estudante, divididas entre aprendizagem em contato com o docente, prático-experimental e autônoma. Há pelo menos dois períodos acadêmicos ordinários por ano.",
+"Ley de Educación Superior: 1 unidad valorativa (UV) equivale como mínimo a 20 horas de trabajo atendidas por un docente en un ciclo de 16 semanas. Aquí se suman 20 horas autónomas: ajústalo si tu institución solo cuenta las atendidas.": "Lei de Educação Superior: 1 unidad valorativa (UV) equivale no mínimo a 20 horas de trabalho com docente num ciclo de 16 semanas. Aqui se somam 20 horas autônomas: ajuste se a sua instituição conta só as horas com docente.",
+"En la USAC, 1 crédito equivale a 16 horas de teoría o 32 de práctica. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.": "Na USAC, 1 crédito equivale a 16 horas de teoria ou 32 de prática. Aqui se somam 16 horas autônomas: ajuste à sua universidade.",
+"Normas Académicas de la Educación Superior: 1 unidad valorativa equivale a 1 hora semanal de actividad académica durante 15 semanas. Aquí se suman 15 horas autónomas: ajústalo a tu institución.": "Normas Acadêmicas da Educação Superior: 1 unidad valorativa equivale a 1 hora semanal de atividade acadêmica durante 15 semanas. Aqui se somam 15 horas autônomas: ajuste à sua instituição.",
+"El valor del crédito lo fija el reglamento de cada universidad. Aquí 1 crédito = 15 horas con docente más 15 autónomas: ajústalo a tu plan.": "O valor do crédito é fixado pelo regulamento de cada universidade. Aqui 1 crédito = 15 horas com docente mais 15 autônomas: ajuste ao seu plano.",
+"En la Universidad de Panamá, 1 crédito equivale a 16 horas teóricas o 32–48 de laboratorio por periodo. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.": "Na Universidad de Panamá, 1 crédito equivale a 16 horas teóricas ou 32–48 de laboratório por período. Aqui se somam 16 horas autônomas: ajuste à sua universidade.",
+"Los planes suelen expresar la carga en horas reloj; el Sistema Nacional de Créditos Académicos (SNCA-PY) está en implantación. Ajusta la carga a tu plan de estudios.": "Os planos costumam expressar a carga em horas-relógio; o Sistema Nacional de Créditos Acadêmicos (SNCA-PY) está em implantação. Ajuste a carga ao seu plano de estudos.",
+"Reglamento del MESCyT: 1 crédito equivale a 15 horas de docencia teórica, 30 de prácticas supervisadas o 45 de trabajo independiente. Aquí se cuentan 15 h con docente y 30 autónomas. Muchas universidades organizan el año en cuatrimestres.": "Regulamento do MESCyT: 1 crédito equivale a 15 horas de aula teórica, 30 de práticas supervisionadas ou 45 de trabalho independente. Aqui contam-se 15 h com docente e 30 autônomas. Muitas universidades organizam o ano em quadrimestres.",
+"Ordenanza de Estudios de Grado de la Udelar: 1 crédito equivale a 15 horas de trabajo estudiantil (clases o actividad equivalente más estudio personal).": "Ordenança de Estudos de Graduação da Udelar: 1 crédito equivale a 15 horas de trabalho do estudante (aulas ou atividade equivalente mais estudo pessoal).",
+"La unidad crédito (UC) suele equivaler a 1 hora semanal de teoría (o 2–4 de práctica) durante el lapso académico. Aquí se suman las horas autónomas: ajústalo a tu universidad.": "A unidad crédito (UC) costuma equivaler a 1 hora semanal de teoria (ou 2–4 de prática) durante o período letivo. Aqui se somam as horas autônomas: ajuste à sua universidade.",
+"0 a 10; aprobado con 5": "0 a 10; aprovação com 5",
+"0 a 100; aprobado con 51": "0 a 100; aprovação com 51",
+"0 a 10; aprobado con 7,0": "0 a 10; aprovação com 7,0",
+"2 a 5; aprobado con 3 (5 Excelente, 4 Bien, 3 Aprobado, 2 Desaprobado)": "2 a 5; aprovação com 3 (5 Excelente, 4 Bom, 3 Aprovado, 2 Reprovado)",
+"0 a 10; nota mínima de aprobación según el reglamento de la IES (habitualmente 7)": "0 a 10; nota mínima conforme o regulamento da IES (habitualmente 7)",
+"0 a 10; nota mínima de aprobación según el reglamento (habitualmente 6,0)": "0 a 10; nota mínima conforme o regulamento (habitualmente 6,0)",
+"0 a 100; aprobado con 61 puntos": "0 a 100; aprovação com 61 pontos",
+"0 a 100 %; nota mínima de aprobación según la institución (habitualmente entre 60 y 70 %)": "0 a 100 %; nota mínima conforme a instituição (habitualmente entre 60 e 70 %)",
+"0 a 100; aprobado con 60": "0 a 100; aprovação com 60",
+"A (91–100), B (81–90), C (71–80), D (61–70) y F; nota mínima de promoción según la carrera (D o C)": "A (91–100), B (81–90), C (71–80), D (61–70) e F; nota mínima de aprovação conforme o curso (D ou C)",
+"1 a 5; aprobado con 2 (habitualmente un 60 % de rendimiento)": "1 a 5; aprovação com 2 (habitualmente 60 % de rendimento)",
+"0 a 100 con letras (A, B, C, D, F); nota mínima de aprobación según el reglamento académico": "0 a 100 com letras (A, B, C, D, F); nota mínima conforme o regulamento acadêmico",
+"Udelar: escala conceptual (Aceptable, Bueno, Muy bueno, Excelente; aprobado desde Aceptable), equivalente a 3–12 en la antigua escala de 0 a 12": "Udelar: escala conceitual (Aceitável, Bom, Muito bom, Excelente; aprovação a partir de Aceitável), equivalente a 3–12 na antiga escala de 0 a 12",
+"0 a 20 (o 1 a 20); aprobado con 10 (según la institución)": "0 a 20 (ou 1 a 20); aprovação com 10 (conforme a instituição)",
+"Evaluación de recuperación": "Avaliação de recuperação",
+"Segundo turno del examen final o segunda instancia (según la universidad)": "Segunda época do exame final ou segunda instância (conforme a universidade)",
+"Prueba de ampliación (con nota final de 6,0 o 6,5)": "Prova de ampliação (com nota final 6,0 ou 6,5)",
+"Examen de recuperación": "Exame de recuperação",
+"Examen de reposición, según el reglamento": "Exame de reposição, conforme o regulamento",
+"Exámenes de recuperación": "Exames de recuperação",
+"Segunda convocatoria o examen especial, según el reglamento": "Segunda chamada ou exame especial, conforme o regulamento",
+"Examen de rehabilitación, según el reglamento": "Exame de reabilitação, conforme o regulamento",
+"Examen final en segunda o tercera oportunidad, o extraordinario": "Exame final na segunda ou terceira oportunidade, ou extraordinário",
+"La que prevea el reglamento académico de la universidad": "A prevista no regulamento acadêmico da universidade",
+"Examen, si no se aprueba o exonera el curso": "Exame, se a disciplina não for aprovada ou dispensada",
+"Examen de reparación, si el reglamento lo prevé": "Exame de reparação, se o regulamento o previr",
+"Asistencia mínima según el reglamento de la IES": "Frequência mínima conforme o regulamento da IES",
 "hero.eyebrow": "Planejamento de disciplinas universitárias · Espanha, Portugal, América Latina e modo genérico",
 "hero.h1": "Seu plano de ensino, <em>com as normas do seu país</em>",
 "hero.lede": "Escolha o país (ou o modo genérico), descreva a disciplina e sete assistentes de IA redigem o documento com o vocabulário, os créditos, a escala de notas e as regras de recuperação do seu sistema. Depois o código verifica o alinhamento, a carga horária, os códigos oficiais e a bibliografia.",
@@ -2310,7 +2447,7 @@ const I18N = {
 "a.norma.s": "Valores do país, editáveis: horas por crédito, escala, recuperação e frequência",
 "a.hc": "Horas por crédito",
 "a.pct": "% com o docente",
-"a.sem": "Semanas por semestre",
+"a.sem": "Semanas por período",
 "a.credn": "Nome dos créditos",
 "a.maxpeso": "Peso máximo de um instrumento (%)",
 "a.escala": "Escala de notas",
@@ -2406,7 +2543,7 @@ const I18N = {
 /* ══ SyllabusAI 3 · datos: perfiles normativos por país, marcos de competencias, opciones y etiquetas del documento ══
    Los textos de interfaz se escriben en español y se traducen con t() (src/i18n.js).
    Las etiquetas del DOCUMENTO van en el idioma de la guía (DOCL), que no tiene por qué ser el de la interfaz. */
-const VERSION = '3.0.1';
+const VERSION = '3.1.0';
 
 /* Perfiles normativos. Lo que aquí se afirma de cada país se usa como contexto para la IA y como valor por defecto editable:
    la persona puede cambiar créditos, escala, recuperación y asistencia en «Horas, créditos y normas». */
@@ -2467,6 +2604,105 @@ const PERFILES = {
     oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
     vocab: 'sílabo, datos generales, sumilla, competencias, capacidades, unidades didácticas, estrategias didácticas, examen sustitutorio, referencias',
     secs: ['ident', 'ementa', 'ctx', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'tut']},
+  /* 3.1 · resto de Iberoamérica. Valores habituales y prudentes: cada institución los ajusta en «Horas, créditos y normas». */
+  AD: {flag: '🇦🇩', nombre: 'Andorra', lengua: 'ca', doc: 'guia', sigla: 'ECTS', hc: 25, pct: 35, sem: 15, horas: false,
+    nota: 'La Universitat d’Andorra usa créditos ECTS (25–30 horas de trabajo del estudiante por crédito).',
+    norma: 'Llei 14/2008 d’ordenació de l’ensenyament superior · AQUA', escala: '0 a 10; aprobado con 5', recup: 'Evaluación de recuperación', recupReq: true,
+    asist: '', asistReq: false, ementa: null, obj: false, marcos: ['generico', 'tuning'],
+    oficial: 'Memoria o plan de estudios acreditado del título', oficialPh: 'C1 - …\nRA2 - …',
+    vocab: 'guía docente, competencias, resultados de aprendizaje, créditos ECTS, actividades formativas, evaluación y recuperación',
+    secs: ['ident', 'ctx', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  BO: {flag: '🇧🇴', nombre: 'Bolivia', lengua: 'es-419', doc: 'programa', sigla: '', hc: 32, pct: 50, sem: 18, horas: false,
+    nota: 'El valor del crédito y la carga horaria los fija cada universidad (sistema CEUB o reglamento propio de las privadas). Aquí 1 crédito = 16 horas con docente más 16 autónomas: ajústalo a tu plan.',
+    norma: 'Ley 070 · CEUB (universidades públicas) · Reglamento General de Universidades Privadas (DS 1433/2012)', escala: '0 a 100; aprobado con 51', recup: 'Segundo turno del examen final o segunda instancia (según la universidad)', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'plan de asignatura o programa analítico, justificación, objetivos, competencias, unidades temáticas, evaluación continua y final, segundo turno',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  CR: {flag: '🇨🇷', nombre: 'Costa Rica', lengua: 'es-419', doc: 'programa', sigla: '', hc: 45, pct: 33, sem: 15, horas: false,
+    nota: 'Convenio de CONARE (1976): 1 crédito equivale a 3 horas semanales de trabajo del estudiante durante 15 semanas (45 h), incluidas las clases. Muchas universidades privadas organizan el año en tres cuatrimestres.',
+    norma: 'Convenio para unificar la definición de crédito (CONARE) · CONESUP · SINAES', escala: '0 a 10; aprobado con 7,0', recup: 'Prueba de ampliación (con nota final de 6,0 o 6,5)', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa del curso, descripción, objetivo general y objetivos específicos, contenidos, metodología, evaluación, cronograma, prueba de ampliación, créditos',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  CU: {flag: '🇨🇺', nombre: 'Cuba', lengua: 'es-419', doc: 'programa', sigla: '', hc: 16, pct: 100, sem: 14, horas: true, horasTot: 64,
+    nota: 'En Cuba la asignatura se expresa en horas lectivas (fondo de tiempo del plan de estudio), no en créditos. Revisa las horas con el plan del proceso docente de tu carrera.',
+    norma: 'MES · Resolución 47/2022 (reglamento organizativo del proceso docente) · Junta de Acreditación Nacional', escala: '2 a 5; aprobado con 3 (5 Excelente, 4 Bien, 3 Aprobado, 2 Desaprobado)', recup: 'Examen extraordinario', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['cu', 'generico'],
+    oficial: 'Plan de estudio y programa de la disciplina', oficialPh: 'O1 - …\nH2 - …',
+    vocab: 'programa de la asignatura, fundamentación, objetivos generales educativos e instructivos, sistema de conocimientos, sistema de habilidades, sistema de valores, indicaciones metodológicas y de organización, sistema de evaluación, fondo de tiempo, examen extraordinario',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'tut']},
+  EC: {flag: '🇪🇨', nombre: 'Ecuador', lengua: 'es-419', doc: 'silabo', sigla: '', hc: 48, pct: 40, sem: 16, horas: false,
+    nota: 'Reglamento de Régimen Académico (CES): 1 crédito equivale a 48 horas de actividad del estudiante, repartidas entre aprendizaje en contacto con el docente, práctico-experimental y autónomo. Hay al menos dos periodos académicos ordinarios al año.',
+    norma: 'LOES · Reglamento de Régimen Académico (CES) · CACES', escala: '0 a 10; nota mínima de aprobación según el reglamento de la IES (habitualmente 7)', recup: 'Examen de recuperación', recupReq: false,
+    asist: 'Asistencia mínima según el reglamento de la IES', asistReq: false, ementa: null, obj: true, marcos: ['ec', 'tuning', 'generico'],
+    oficial: 'Proyecto de carrera aprobado por el CES (perfil de egreso y resultados de aprendizaje)', oficialPh: 'RA1 - …\nRA2 - …',
+    vocab: 'sílabo, datos informativos, descripción de la asignatura, objetivos, resultados de aprendizaje, unidades temáticas, aprendizaje en contacto con el docente, práctico-experimental y autónomo, unidad de organización curricular, evaluación de los aprendizajes, examen de recuperación, bibliografía básica y complementaria',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  SV: {flag: '🇸🇻', nombre: 'El Salvador', lengua: 'es-419', doc: 'programa', sigla: 'UV', hc: 40, pct: 50, sem: 16, horas: false,
+    nota: 'Ley de Educación Superior: 1 unidad valorativa (UV) equivale como mínimo a 20 horas de trabajo atendidas por un docente en un ciclo de 16 semanas. Aquí se suman 20 horas autónomas: ajústalo si tu institución solo cuenta las atendidas.',
+    norma: 'Ley de Educación Superior · MINEDUCYT · Comisión de Acreditación (CdA)', escala: '0 a 10; nota mínima de aprobación según el reglamento (habitualmente 6,0)', recup: 'Examen de reposición, según el reglamento', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa de asignatura, descripción, objetivos general y específicos, contenidos por unidades, metodología, sistema de evaluación, unidades valorativas, ciclo',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  GT: {flag: '🇬🇹', nombre: 'Guatemala', lengua: 'es-419', doc: 'programa', sigla: '', hc: 32, pct: 50, sem: 16, horas: false,
+    nota: 'En la USAC, 1 crédito equivale a 16 horas de teoría o 32 de práctica. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.',
+    norma: 'USAC (Consejo Superior Universitario) · CEPS (universidades privadas)', escala: '0 a 100; aprobado con 61 puntos', recup: 'Exámenes de recuperación', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa del curso, descripción, competencias, objetivos, contenidos, metodología, zona y examen final, exámenes de recuperación, créditos',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  HN: {flag: '🇭🇳', nombre: 'Honduras', lengua: 'es-419', doc: 'programa', sigla: 'UV', hc: 30, pct: 50, sem: 15, horas: false,
+    nota: 'Normas Académicas de la Educación Superior: 1 unidad valorativa equivale a 1 hora semanal de actividad académica durante 15 semanas. Aquí se suman 15 horas autónomas: ajústalo a tu institución.',
+    norma: 'Ley de Educación Superior · Normas Académicas de la Educación Superior (CES)', escala: '0 a 100 %; nota mínima de aprobación según la institución (habitualmente entre 60 y 70 %)', recup: 'Examen de reposición, según el reglamento', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa o sílabo de la asignatura, descripción, objetivos, competencias, contenidos, estrategias metodológicas, evaluación, unidades valorativas, periodo académico',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  NI: {flag: '🇳🇮', nombre: 'Nicaragua', lengua: 'es-419', doc: 'programa', sigla: '', hc: 30, pct: 50, sem: 16, horas: false,
+    nota: 'El valor del crédito lo fija el reglamento de cada universidad. Aquí 1 crédito = 15 horas con docente más 15 autónomas: ajústalo a tu plan.',
+    norma: 'Ley 89 de Autonomía de las Instituciones de Educación Superior · CNU · CNEA', escala: '0 a 100; aprobado con 60', recup: 'Segunda convocatoria o examen especial, según el reglamento', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa de asignatura o plan didáctico, objetivos, competencias, contenidos, estrategias de aprendizaje, evaluación, créditos, convocatorias',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  PA: {flag: '🇵🇦', nombre: 'Panamá', lengua: 'es-419', doc: 'programa', sigla: '', hc: 32, pct: 50, sem: 16, horas: false,
+    nota: 'En la Universidad de Panamá, 1 crédito equivale a 16 horas teóricas o 32–48 de laboratorio por periodo. Aquí se suman 16 horas autónomas: ajústalo a tu universidad.',
+    norma: 'Ley 52 de 2015 · CONEAUPA', escala: 'A (91–100), B (81–90), C (71–80), D (61–70) y F; nota mínima de promoción según la carrera (D o C)', recup: 'Examen de rehabilitación, según el reglamento', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa analítico de la asignatura, descripción, objetivos generales y específicos, competencias, contenidos, estrategias metodológicas, evaluación sumativa, examen de rehabilitación, créditos',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  PY: {flag: '🇵🇾', nombre: 'Paraguay', lengua: 'es-419', doc: 'programa', sigla: '', hc: 15, pct: 100, sem: 16, horas: true, horasTot: 60,
+    nota: 'Los planes suelen expresar la carga en horas reloj; el Sistema Nacional de Créditos Académicos (SNCA-PY) está en implantación. Ajusta la carga a tu plan de estudios.',
+    norma: 'Ley 4995/2013 de Educación Superior · CONES · ANEAES', escala: '1 a 5; aprobado con 2 (habitualmente un 60 % de rendimiento)', recup: 'Examen final en segunda o tercera oportunidad, o extraordinario', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa de estudios de la asignatura, fundamentación, objetivos, contenidos, metodología, evaluación de proceso y final, oportunidades de examen final, carga horaria',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  DO: {flag: '🇩🇴', nombre: 'República Dominicana', lengua: 'es-419', doc: 'programa', sigla: '', hc: 45, pct: 33, sem: 15, horas: false,
+    nota: 'Reglamento del MESCyT: 1 crédito equivale a 15 horas de docencia teórica, 30 de prácticas supervisadas o 45 de trabajo independiente. Aquí se cuentan 15 h con docente y 30 autónomas. Muchas universidades organizan el año en cuatrimestres.',
+    norma: 'Ley 139-01 · MESCyT (Reglamento de las Instituciones de Educación Superior)', escala: '0 a 100 con letras (A, B, C, D, F); nota mínima de aprobación según el reglamento académico', recup: 'La que prevea el reglamento académico de la universidad', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa de asignatura, descripción, propósitos u objetivos, competencias, contenidos, estrategias de enseñanza-aprendizaje, evaluación, créditos, cuatrimestre',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
+  UY: {flag: '🇺🇾', nombre: 'Uruguay', lengua: 'es-419', doc: 'programa', sigla: '', hc: 15, pct: 50, sem: 15, horas: false,
+    nota: 'Ordenanza de Estudios de Grado de la Udelar: 1 crédito equivale a 15 horas de trabajo estudiantil (clases o actividad equivalente más estudio personal).',
+    norma: 'Ordenanza de Estudios de Grado (Udelar) · MEC (universidades privadas)', escala: 'Udelar: escala conceptual (Aceptable, Bueno, Muy bueno, Excelente; aprobado desde Aceptable), equivalente a 3–12 en la antigua escala de 0 a 12', recup: 'Examen, si no se aprueba o exonera el curso', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: false, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa de la unidad curricular, objetivos, contenidos, metodología, carga horaria y créditos, conocimientos previos recomendados, forma de evaluación, ganancia y exoneración del curso, examen',
+    secs: ['ident', 'ctx', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'tut']},
+  VE: {flag: '🇻🇪', nombre: 'Venezuela', lengua: 'es-419', doc: 'programa', sigla: 'UC', hc: 32, pct: 50, sem: 16, horas: false,
+    nota: 'La unidad crédito (UC) suele equivaler a 1 hora semanal de teoría (o 2–4 de práctica) durante el lapso académico. Aquí se suman las horas autónomas: ajústalo a tu universidad.',
+    norma: 'Ley de Universidades · CNU · OPSU', escala: '0 a 20 (o 1 a 20); aprobado con 10 (según la institución)', recup: 'Examen de reparación, si el reglamento lo prevé', recupReq: false,
+    asist: '', asistReq: false, ementa: null, obj: true, marcos: ['tuning', 'generico'],
+    oficial: 'Plan de estudios y perfil de egreso', oficialPh: 'C1 - …',
+    vocab: 'programa analítico de la unidad curricular, fundamentación, objetivos, contenidos, estrategias instruccionales, plan de evaluación, unidades crédito, lapso académico',
+    secs: ['ident', 'ctx', 'obj', 'comp', 'rda', 'tema', 'act', 'met', 'eval', 'mat', 'cron', 'bib', 'inst', 'tut']},
   INT: {flag: '🌐', nombre: 'Genérico', lengua: null, doc: 'generic', sigla: '', hc: 30, pct: 40, sem: 15, horas: false,
     nota: 'Modo genérico: indica tu sistema de créditos, la escala y la recuperación de tu institución. No se da por supuesta ninguna normativa.',
     norma: '', escala: '', recup: '', recupReq: false, asist: '', asistReq: false, ementa: null, obj: false, marcos: ['generico', 'tuning'],
@@ -2487,6 +2723,8 @@ const MARCOS = {
   co: ['Colombia · resultados de aprendizaje (Acuerdo CESU 02/2020)', 'Resultados de aprendizaje del programa (Acuerdo CESU 02 de 2020) y competencias.'],
   cl: ['Chile · perfil de egreso y resultados de aprendizaje', 'Competencias del perfil de egreso a las que aporta la asignatura y resultados de aprendizaje.'],
   pe: ['Perú · competencias del perfil de egreso', 'Competencias del perfil de egreso, capacidades y resultados de aprendizaje.'],
+  ec: ['Ecuador · resultados de aprendizaje del perfil de egreso (CES)', 'Resultados de aprendizaje del perfil de egreso de la carrera aprobada por el CES, con la unidad de organización curricular a la que pertenece la asignatura (básica, profesional o de integración curricular).'],
+  cu: ['Cuba · objetivos y sistema de conocimientos, habilidades y valores', 'Objetivos generales educativos e instructivos y sistema de conocimientos, habilidades y valores del programa de la disciplina en el plan de estudio.'],
   tuning: ['Tuning América Latina', 'Competencias genéricas y específicas según el proyecto Tuning América Latina.'],
   generico: ['Genérico (resultados de aprendizaje, sin referencia normativa)', 'Resultados de aprendizaje y competencias redactados sin referencia a la normativa de ningún país.']
 };
@@ -2501,14 +2739,20 @@ const lenguaBase = l => ({'es-419': 'es', 'pt-BR': 'pt', 'pt-PT': 'pt', va: 'ca'
 /* idioma de la guía por defecto según país e idioma de la interfaz */
 const lenguaDe = (pais, ui) => PERFILES[pais]?.lengua || ({es: 'es-419', en: 'en', pt: 'pt-BR'}[ui] || 'en');
 
+/* «curso» guarda el año (1–6) o, en posgrado y doctorado, 'pg'/'doc' (como en la versión 3.0); «nivel» lo agrupa y en pg/doc coincide con «curso» */
 const SEGS = {
+  nivel: ['tec', 'grado', 'pg', 'doc'],
   curso: ['1', '2', '3', '4', '5', '6', 'pg', 'doc'],
   tipo: ['bas', 'obl', 'opt'],
-  periodo: ['s1', 's2', 'anual'],
+  periodo: ['s1', 's2', 'c1', 'c2', 'c3', 'anual'],
   modalidad: ['pres', 'semi', 'online']
 };
+const CURSOS_ANIO = ['1', '2', '3', '4', '5', '6'];
+const esPosg = n => n === 'pg' || n === 'doc';
+const nivelDe = f => SEGS.nivel.includes(f.nivel) ? f.nivel : (esPosg(f.curso) ? f.curso : 'grado');
 /* etiquetas de interfaz de las opciones (claves de t) */
-const SEGL = {pg: 'Posgrado', doc: 'Doctorado', bas: 'Básica', obl: 'Obligatoria', opt: 'Optativa', s1: '1.er semestre', s2: '2.º semestre', anual: 'Anual', pres: 'Presencial', semi: 'Semipresencial', online: 'En línea'};
+const SEGL = {tec: 'Técnico o tecnológico', grado: 'Grado, licenciatura o ingeniería', pg: 'Posgrado', doc: 'Doctorado', bas: 'Básica', obl: 'Obligatoria', opt: 'Optativa',
+  s1: '1.er semestre', s2: '2.º semestre', c1: '1.er cuatrimestre (de 3)', c2: '2.º cuatrimestre (de 3)', c3: '3.er cuatrimestre (de 3)', anual: 'Anual', pres: 'Presencial', semi: 'Semipresencial', online: 'En línea'};
 const segL = (f, v) => f === 'curso' && /^\d$/.test(v) ? v + '.º' : t(SEGL[v] || v);
 
 const METODOS = [
@@ -2525,7 +2769,7 @@ const COMPROMISOS = [['ods', 'Objetivos de Desarrollo Sostenible'], ['genero', '
 /* ── Etiquetas del documento por idioma de la guía. Búsqueda: variante (pt-BR…) → base → «clave@PAÍS» antes que «clave» → español ── */
 const DOCL = {
   es: {
-    'doc.guia': 'Guía docente', 'doc.fuc': 'Ficha de la unidad curricular', 'doc.programa': 'Programa de asignatura', 'doc.plano': 'Plan de enseñanza (plano de ensino)', 'doc.syllabus': 'Syllabus', 'doc.silabo': 'Sílabo', 'doc.generic': 'Programa de la asignatura',
+    'doc.guia': 'Guía docente', 'doc.fuc': 'Ficha de la unidad curricular', 'doc.programa': 'Programa de asignatura', 'doc.plano': 'Plan de enseñanza (plano de ensino)', 'doc.syllabus': 'Syllabus', 'doc.silabo': 'Sílabo', 'doc.generic': 'Programa de la asignatura', 'doc.programa@CR': 'Programa del curso', 'doc.programa@GT': 'Programa del curso', 'doc.programa@UY': 'Programa de la unidad curricular', 'doc.programa@VE': 'Programa analítico',
     's.ident': 'Identificación', 's.ident@MX': 'Datos generales', 's.ident@PE': 'Datos generales',
     's.ctx': 'Descripción y contextualización', 's.ctx@MX': 'Presentación y justificación', 's.ctx@AR': 'Fundamentación', 's.ctx@CO': 'Justificación', 's.ctx@CL': 'Descripción y aporte al perfil de egreso', 's.ctx@PE': 'Descripción',
     's.ementa': 'Contenidos mínimos', 's.ementa@PE': 'Sumilla', 's.ementa@BR': 'Ementa',
@@ -2537,10 +2781,10 @@ const DOCL = {
     's.eval': 'Evaluación', 's.eval@MX': 'Criterios de evaluación y acreditación', 's.eval@AR': 'Evaluación y condiciones de regularidad y promoción',
     's.mat': 'Matriz de alineamiento', 's.cron': 'Cronograma', 's.cron@MX': 'Calendarización', 's.bib': 'Bibliografía y recursos', 's.bib@PE': 'Referencias',
     's.inst': 'Compromisos institucionales', 's.tut': 'Tutorías e información adicional', 's.tut@MX': 'Asesorías e información adicional',
-    'i.univ': 'Universidad', 'i.centro': 'Centro o facultad', 'i.tit': 'Titulación', 'i.tit@MX': 'Programa educativo', 'i.tit@CO': 'Programa', 'i.tit@PE': 'Escuela profesional', 'i.cod': 'Código', 'i.cacad': 'Curso académico', 'i.cacad@PE': 'Semestre académico', 'i.dep': 'Departamento o área',
+    'i.univ': 'Universidad', 'i.centro': 'Centro o facultad', 'i.tit': 'Titulación', 'i.tit@MX': 'Programa educativo', 'i.tit@CO': 'Programa', 'i.tit@PE': 'Escuela profesional', 'i.cod': 'Código', 'i.cacad': 'Curso académico', 'i.cacad@PE': 'Semestre académico', 'i.tit@EC': 'Carrera', 'i.cacad@EC': 'Periodo académico', 'i.dep': 'Departamento o área',
     'i.cred': 'Créditos y horas', 'i.carga': 'Carga horaria', 'i.car': 'Carácter y periodo', 'i.idioma': 'Idioma', 'i.prof': 'Profesorado', 'i.marco': 'Marco normativo',
     'curso.n': '{0}.º curso', 'curso.pg': 'Posgrado', 'curso.doc': 'Doctorado', 'tipo.bas': 'Básica', 'tipo.obl': 'Obligatoria', 'tipo.opt': 'Optativa',
-    'per.s1': 'Primer semestre', 'per.s2': 'Segundo semestre', 'per.anual': 'Anual', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En línea',
+    'per.s1': 'Primer semestre', 'per.s2': 'Segundo semestre', 'per.anual': 'Anual', 'per.c1': '1.er cuatrimestre de 3', 'per.c2': '2.º cuatrimestre de 3', 'per.c3': '3.er cuatrimestre de 3', 'niv.tec': 'Nivel técnico-tecnológico', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En línea',
     'creditos': 'créditos', 'h.pres': 'presenciales', 'h.aut': 'autónomas', 'h.teo': 'teóricas', 'h.pra': 'prácticas', 'h.tot': 'h en total',
     'l.contrib': 'Aportación al perfil de egreso.', 'l.req': 'Requisitos previos.', 'l.perfil': 'Perfil del estudiante.', 'obj.gen': 'Objetivo general', 'obj.esp': 'Objetivos específicos',
     'comp.g': 'Genéricas', 'comp.g@rd822': 'Transversales y generales', 'comp.g@rd1393': 'Básicas, generales y transversales', 'comp.e': 'Específicas',
@@ -2550,7 +2794,7 @@ const DOCL = {
     'bloom.recordar': 'Recordar', 'bloom.comprender': 'Comprender', 'bloom.aplicar': 'Aplicar', 'bloom.analizar': 'Analizar', 'bloom.evaluar': 'Evaluar', 'bloom.crear': 'Crear',
     'ev.continua': 'continua', 'ev.final': 'final', 'ev.rec': 'recuperable', 'ev.norec': 'no recuperable', 'act.pres': 'Presencial', 'act.aut': 'Autónoma', 'total': 'Total', 'esperado': 'Esperado: {0} h',
     'bloque': 'Bloque {0}', 'bloque@PE': 'Unidad {0}', 'bloque@CL': 'Unidad {0}', 'bloque@MX': 'Unidad {0}',
-    'ev.aprobar': 'Para aprobar', 'ev.recup': 'Recuperación', 'ev.recup@ES': 'Convocatoria extraordinaria', 'ev.recup@MX': 'Examen extraordinario', 'ev.recup@AR': 'Recuperatorios y examen final', 'ev.recup@CO': 'Habilitación', 'ev.recup@CL': 'Examen de repetición', 'ev.recup@PE': 'Examen sustitutorio',
+    'ev.aprobar': 'Para aprobar', 'ev.recup': 'Recuperación', 'ev.recup@ES': 'Convocatoria extraordinaria', 'ev.recup@MX': 'Examen extraordinario', 'ev.recup@AR': 'Recuperatorios y examen final', 'ev.recup@CO': 'Habilitación', 'ev.recup@CL': 'Examen de repetición', 'ev.recup@PE': 'Examen sustitutorio', 'ev.recup@EC': 'Examen de recuperación', 'ev.recup@CR': 'Prueba de ampliación', 'ev.recup@PA': 'Examen de rehabilitación', 'ev.recup@VE': 'Examen de reparación', 'ev.recup@GT': 'Exámenes de recuperación', 'ev.recup@CU': 'Examen extraordinario',
     'ev.conv': 'Convocatorias', 'ev.asist': 'Asistencia',
     'bib.bas': 'Básica', 'bib.comp': 'Complementaria', 'bib.rec': 'Recursos digitales',
     'inst.ods': 'Objetivos de Desarrollo Sostenible', 'inst.genero': 'Perspectiva de género', 'inst.ia': 'Uso de la IA generativa', 'inst.diversidad': 'Atención a la diversidad',
@@ -2569,7 +2813,7 @@ const DOCL = {
     'i.univ': 'Instituição', 'i.centro': 'Unidade acadêmica', 'i.tit': 'Curso', 'i.cod': 'Código', 'i.cacad': 'Período letivo', 'i.cacad@PT': 'Ano letivo', 'i.dep': 'Departamento ou área',
     'i.cred': 'Créditos e horas', 'i.carga': 'Carga horária', 'i.car': 'Natureza e período', 'i.idioma': 'Idioma', 'i.prof': 'Docentes', 'i.prof@PT': 'Equipa docente', 'i.marco': 'Marco normativo',
     'curso.n': '{0}.º ano', 'curso.n@BR': '{0}.º ano do curso', 'curso.pg': 'Pós-graduação', 'curso.doc': 'Doutorado', 'tipo.bas': 'Básica', 'tipo.obl': 'Obrigatória', 'tipo.opt': 'Optativa',
-    'per.s1': '1.º semestre', 'per.s2': '2.º semestre', 'per.anual': 'Anual', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'A distância',
+    'per.s1': '1.º semestre', 'per.s2': '2.º semestre', 'per.anual': 'Anual', 'per.c1': '1.º quadrimestre de 3', 'per.c2': '2.º quadrimestre de 3', 'per.c3': '3.º quadrimestre de 3', 'niv.tec': 'Nível técnico-tecnológico', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'A distância',
     'creditos': 'créditos', 'h.pres': 'presenciais', 'h.pres@PT': 'de contacto', 'h.aut': 'de trabalho autónomo', 'h.teo': 'teóricas', 'h.pra': 'práticas', 'h.tot': 'h no total',
     'l.contrib': 'Contribuição para o perfil do egresso.', 'l.req': 'Pré-requisitos.', 'l.perfil': 'Perfil do estudante.', 'obj.gen': 'Objetivo geral', 'obj.esp': 'Objetivos específicos',
     'comp.g': 'Genéricas', 'comp.g@dcn': 'Competências gerais', 'comp.e': 'Específicas', 'comp.e@dcn': 'Competências e habilidades específicas',
@@ -2592,7 +2836,7 @@ const DOCL = {
     's.ident': 'Course details', 's.ctx': 'Course description', 's.ementa': 'Official course summary', 's.obj': 'Objectives', 's.comp': 'Competences', 's.rda': 'Learning outcomes', 's.tema': 'Course content',
     's.act': 'Learning activities and workload', 's.met': 'Teaching methods', 's.eval': 'Assessment', 's.mat': 'Alignment matrix', 's.cron': 'Schedule', 's.bib': 'Reading list and resources', 's.inst': 'Institutional commitments', 's.tut': 'Office hours and further information',
     'i.univ': 'University', 'i.centro': 'School or faculty', 'i.tit': 'Degree programme', 'i.cod': 'Course code', 'i.cacad': 'Academic year', 'i.dep': 'Department or area', 'i.cred': 'Credits and hours', 'i.carga': 'Teaching hours', 'i.car': 'Type and term', 'i.idioma': 'Language', 'i.prof': 'Teaching staff', 'i.marco': 'Regulatory framework',
-    'curso.n': 'Year {0}', 'curso.pg': 'Postgraduate', 'curso.doc': 'Doctoral', 'tipo.bas': 'Core (basic)', 'tipo.obl': 'Compulsory', 'tipo.opt': 'Elective', 'per.s1': 'First semester', 'per.s2': 'Second semester', 'per.anual': 'Full year', 'mod.pres': 'On campus', 'mod.semi': 'Blended', 'mod.online': 'Online',
+    'curso.n': 'Year {0}', 'curso.pg': 'Postgraduate', 'curso.doc': 'Doctoral', 'tipo.bas': 'Core (basic)', 'tipo.obl': 'Compulsory', 'tipo.opt': 'Elective', 'per.s1': 'First semester', 'per.s2': 'Second semester', 'per.anual': 'Full year', 'per.c1': 'Four-month term 1 of 3', 'per.c2': 'Four-month term 2 of 3', 'per.c3': 'Four-month term 3 of 3', 'niv.tec': 'Technical-technological level', 'mod.pres': 'On campus', 'mod.semi': 'Blended', 'mod.online': 'Online',
     'creditos': 'credits', 'h.pres': 'contact', 'h.aut': 'independent study', 'h.teo': 'theory', 'h.pra': 'practice', 'h.tot': 'h in total',
     'l.contrib': 'Contribution to the graduate profile.', 'l.req': 'Prerequisites.', 'l.perfil': 'Student profile.', 'obj.gen': 'General objective', 'obj.esp': 'Specific objectives', 'comp.g': 'Generic', 'comp.e': 'Subject-specific',
     'th.cod': 'Code', 'th.tipo': 'Type', 'th.nivel': 'Level (Bloom)', 'th.ra': 'Learning outcome', 'th.comp': 'Competences', 'th.act': 'Activity', 'th.h': 'Hours', 'th.mod': 'Mode', 'th.inst': 'Assessment task', 'th.peso': 'Weight', 'th.res': 'Outcomes', 'th.desc': 'Description and criteria', 'th.sem': 'Weeks', 'th.cont': 'Content', 'th.acts': 'Activities', 'th.ev': 'Assessment', 'th.bl': 'Units', 'th.ra1': 'Outcome',
@@ -2608,7 +2852,7 @@ const DOCL = {
     's.ident': 'Identificació', 's.ctx': 'Descripció i contextualització', 's.ementa': 'Continguts mínims', 's.obj': 'Objectius', 's.comp': 'Competències', 's.rda': 'Resultats d’aprenentatge', 's.tema': 'Continguts',
     's.act': 'Activitats formatives i volum de treball', 's.met': 'Metodologia', 's.eval': 'Avaluació', 's.mat': 'Matriu d’alineament', 's.cron': 'Cronograma', 's.bib': 'Bibliografia i recursos', 's.inst': 'Compromisos institucionals', 's.tut': 'Tutories i informació addicional',
     'i.univ': 'Universitat', 'i.centro': 'Centre o facultat', 'i.tit': 'Titulació', 'i.cod': 'Codi', 'i.cacad': 'Curs acadèmic', 'i.dep': 'Departament o àrea', 'i.cred': 'Crèdits i hores', 'i.carga': 'Càrrega horària', 'i.car': 'Caràcter i període', 'i.idioma': 'Llengua', 'i.prof': 'Professorat', 'i.marco': 'Marc normatiu',
-    'curso.n': 'Curs {0}', 'curso.pg': 'Postgrau', 'curso.doc': 'Doctorat', 'tipo.bas': 'Bàsica', 'tipo.obl': 'Obligatòria', 'tipo.opt': 'Optativa', 'per.s1': 'Primer semestre', 'per.s2': 'Segon semestre', 'per.anual': 'Anual', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En línia',
+    'curso.n': 'Curs {0}', 'curso.pg': 'Postgrau', 'curso.doc': 'Doctorat', 'tipo.bas': 'Bàsica', 'tipo.obl': 'Obligatòria', 'tipo.opt': 'Optativa', 'per.s1': 'Primer semestre', 'per.s2': 'Segon semestre', 'per.anual': 'Anual', 'per.c1': '1r quadrimestre de 3', 'per.c2': '2n quadrimestre de 3', 'per.c3': '3r quadrimestre de 3', 'niv.tec': 'Nivell tècnic-tecnològic', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En línia',
     'creditos': 'crèdits', 'h.pres': 'presencials', 'h.aut': 'autònomes', 'h.teo': 'teòriques', 'h.pra': 'pràctiques', 'h.tot': 'h en total',
     'l.contrib': 'Aportació al perfil de titulació.', 'l.req': 'Requisits previs.', 'l.perfil': 'Perfil de l’estudiant.', 'obj.gen': 'Objectiu general', 'obj.esp': 'Objectius específics', 'comp.g': 'Genèriques', 'comp.g@rd822': 'Transversals i generals', 'comp.g@rd1393': 'Bàsiques, generals i transversals', 'comp.e': 'Específiques',
     'th.cod': 'Codi', 'th.tipo': 'Tipus', 'th.nivel': 'Nivell (Bloom)', 'th.ra': 'Resultat d’aprenentatge', 'th.comp': 'Competències', 'th.act': 'Activitat', 'th.h': 'Hores', 'th.mod': 'Modalitat', 'th.inst': 'Instrument', 'th.peso': 'Pes', 'th.res': 'Resultats', 'th.desc': 'Descripció i criteris', 'th.sem': 'Setmanes', 'th.cont': 'Continguts', 'th.acts': 'Activitats', 'th.ev': 'Avaluació', 'th.bl': 'Blocs', 'th.ra1': 'Resultat',
@@ -2624,7 +2868,7 @@ const DOCL = {
     's.ident': 'Identificación', 's.ctx': 'Descrición e contextualización', 's.ementa': 'Contidos mínimos', 's.obj': 'Obxectivos', 's.comp': 'Competencias', 's.rda': 'Resultados de aprendizaxe', 's.tema': 'Contidos',
     's.act': 'Actividades formativas e volume de traballo', 's.met': 'Metodoloxía', 's.eval': 'Avaliación', 's.mat': 'Matriz de aliñamento', 's.cron': 'Cronograma', 's.bib': 'Bibliografía e recursos', 's.inst': 'Compromisos institucionais', 's.tut': 'Titorías e información adicional',
     'i.univ': 'Universidade', 'i.centro': 'Centro ou facultade', 'i.tit': 'Titulación', 'i.cod': 'Código', 'i.cacad': 'Curso académico', 'i.dep': 'Departamento ou área', 'i.cred': 'Créditos e horas', 'i.carga': 'Carga horaria', 'i.car': 'Carácter e período', 'i.idioma': 'Lingua', 'i.prof': 'Profesorado', 'i.marco': 'Marco normativo',
-    'curso.n': '{0}.º curso', 'curso.pg': 'Posgrao', 'curso.doc': 'Doutoramento', 'tipo.bas': 'Básica', 'tipo.obl': 'Obrigatoria', 'tipo.opt': 'Optativa', 'per.s1': 'Primeiro cuadrimestre', 'per.s2': 'Segundo cuadrimestre', 'per.anual': 'Anual', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En liña',
+    'curso.n': '{0}.º curso', 'curso.pg': 'Posgrao', 'curso.doc': 'Doutoramento', 'tipo.bas': 'Básica', 'tipo.obl': 'Obrigatoria', 'tipo.opt': 'Optativa', 'per.s1': 'Primeiro cuadrimestre', 'per.s2': 'Segundo cuadrimestre', 'per.anual': 'Anual', 'per.c1': '1.º cuadrimestre de 3', 'per.c2': '2.º cuadrimestre de 3', 'per.c3': '3.º cuadrimestre de 3', 'niv.tec': 'Nivel técnico-tecnolóxico', 'mod.pres': 'Presencial', 'mod.semi': 'Semipresencial', 'mod.online': 'En liña',
     'creditos': 'créditos', 'h.pres': 'presenciais', 'h.aut': 'autónomas', 'h.teo': 'teóricas', 'h.pra': 'prácticas', 'h.tot': 'h en total',
     'l.contrib': 'Achega ao perfil de egreso.', 'l.req': 'Requisitos previos.', 'l.perfil': 'Perfil do estudantado.', 'obj.gen': 'Obxectivo xeral', 'obj.esp': 'Obxectivos específicos', 'comp.g': 'Xenéricas', 'comp.g@rd822': 'Transversais e xerais', 'comp.g@rd1393': 'Básicas, xerais e transversais', 'comp.e': 'Específicas',
     'th.cod': 'Código', 'th.tipo': 'Tipo', 'th.nivel': 'Nivel (Bloom)', 'th.ra': 'Resultado de aprendizaxe', 'th.comp': 'Competencias', 'th.act': 'Actividade', 'th.h': 'Horas', 'th.mod': 'Modalidade', 'th.inst': 'Instrumento', 'th.peso': 'Peso', 'th.res': 'Resultados', 'th.desc': 'Descrición e criterios', 'th.sem': 'Semanas', 'th.cont': 'Contidos', 'th.acts': 'Actividades', 'th.ev': 'Avaliación', 'th.bl': 'Bloques', 'th.ra1': 'Resultado',
@@ -2640,7 +2884,7 @@ const DOCL = {
     's.ident': 'Identifikazioa', 's.ctx': 'Deskribapena eta testuingurua', 's.ementa': 'Gutxieneko edukiak', 's.obj': 'Helburuak', 's.comp': 'Gaitasunak', 's.rda': 'Ikaskuntza-emaitzak', 's.tema': 'Edukiak',
     's.act': 'Prestakuntza-jarduerak eta lan-karga', 's.met': 'Metodologia', 's.eval': 'Ebaluazioa', 's.mat': 'Lerrokatze-matrizea', 's.cron': 'Kronograma', 's.bib': 'Bibliografia eta baliabideak', 's.inst': 'Erakunde-konpromisoak', 's.tut': 'Tutoretzak eta informazio gehigarria',
     'i.univ': 'Unibertsitatea', 'i.centro': 'Ikastegia edo fakultatea', 'i.tit': 'Titulazioa', 'i.cod': 'Kodea', 'i.cacad': 'Ikasturtea', 'i.dep': 'Saila edo arloa', 'i.cred': 'Kredituak eta orduak', 'i.carga': 'Ordu-karga', 'i.car': 'Izaera eta aldia', 'i.idioma': 'Hizkuntza', 'i.prof': 'Irakasleak', 'i.marco': 'Arau-esparrua',
-    'curso.n': '{0}. maila', 'curso.pg': 'Graduondokoa', 'curso.doc': 'Doktoretza', 'tipo.bas': 'Oinarrizkoa', 'tipo.obl': 'Derrigorrezkoa', 'tipo.opt': 'Hautazkoa', 'per.s1': 'Lehen lauhilekoa', 'per.s2': 'Bigarren lauhilekoa', 'per.anual': 'Urtekoa', 'mod.pres': 'Ikasgelakoa', 'mod.semi': 'Erdi-presentziala', 'mod.online': 'Linean',
+    'curso.n': '{0}. maila', 'curso.pg': 'Graduondokoa', 'curso.doc': 'Doktoretza', 'tipo.bas': 'Oinarrizkoa', 'tipo.obl': 'Derrigorrezkoa', 'tipo.opt': 'Hautazkoa', 'per.s1': 'Lehen lauhilekoa', 'per.s2': 'Bigarren lauhilekoa', 'per.anual': 'Urtekoa', 'per.c1': '3tik 1. lauhilekoa', 'per.c2': '3tik 2. lauhilekoa', 'per.c3': '3tik 3. lauhilekoa', 'niv.tec': 'Maila tekniko-teknologikoa', 'mod.pres': 'Ikasgelakoa', 'mod.semi': 'Erdi-presentziala', 'mod.online': 'Linean',
     'creditos': 'kreditu', 'h.pres': 'ikasgelan', 'h.aut': 'lan autonomoa', 'h.teo': 'teorikoak', 'h.pra': 'praktikoak', 'h.tot': 'h guztira',
     'l.contrib': 'Ekarpena irteera-profilari.', 'l.req': 'Aurretiazko baldintzak.', 'l.perfil': 'Ikaslearen profila.', 'obj.gen': 'Helburu orokorra', 'obj.esp': 'Helburu espezifikoak', 'comp.g': 'Generikoak', 'comp.e': 'Espezifikoak',
     'th.cod': 'Kodea', 'th.tipo': 'Mota', 'th.nivel': 'Maila (Bloom)', 'th.ra': 'Ikaskuntza-emaitza', 'th.comp': 'Gaitasunak', 'th.act': 'Jarduera', 'th.h': 'Orduak', 'th.mod': 'Modalitatea', 'th.inst': 'Tresna', 'th.peso': 'Pisua', 'th.res': 'Emaitzak', 'th.desc': 'Deskribapena eta irizpideak', 'th.sem': 'Asteak', 'th.cont': 'Edukiak', 'th.acts': 'Jarduerak', 'th.ev': 'Ebaluazioa', 'th.bl': 'Blokeak', 'th.ra1': 'Emaitza',
@@ -2834,9 +3078,12 @@ function normalize(d) {
 }
 
 /* curso en el idioma de la guía */
-const cursoTxt = d => /^\d$/.test(String(d.curso)) ? DL(d, 'curso.n', d.curso) : DL(d, 'curso.' + (d.curso || 'pg'));
+const cursoTxt = d => { const n = nivelDe(d); if (esPosg(n)) return DL(d, 'curso.' + n);
+  const c = /^\d$/.test(String(d.curso)) ? DL(d, 'curso.n', d.curso) : ''; return n === 'tec' ? [DL(d, 'niv.tec'), c].filter(Boolean).join(' · ') : c; };
 
 /* ── ficha que recibe cada asistente ── */
+const NIVEL_IA = {tec: 'técnico superior o tecnológico: resultados de aprendizaje aplicados al desempeño de una ocupación, con peso alto de la práctica y del aprendizaje práctico-experimental',
+  grado: 'grado (licenciatura o ingeniería)', pg: 'posgrado (maestría, especialización o máster)', doc: 'doctorado'};
 function buildPrompt(id, inp, ctx, prompts) {
   const p = PERFILES[inp.pais] || PERFILES.INT, h = inp.horas || hoursOf(inp), lg = (LENGUAS[inp.idioma] || LENGUAS.es)[1];
   const J = (o, max = 2500) => o === undefined ? '(no disponible)' : JSON.stringify(o).slice(0, max);
@@ -2852,6 +3099,7 @@ function buildPrompt(id, inp, ctx, prompts) {
 - Asignatura: ${inp.asignatura}
 - Titulación: ${inp.titulacion}${inp.universidad ? ' · ' + inp.universidad : ''}
 - Carga: ${inp.modoHoras ? '' : `${inp.creditos} ${cr || 'créditos'} = `}${h.tot} h en total (${h.pre} h con docente y ${h.aut} h autónomas), ${h.sem} semanas lectivas
+- Nivel: ${NIVEL_IA[nivelDe(inp)]}
 - Curso: ${cursoTxt(inp)} · Carácter: ${DL(inp, 'tipo.' + inp.tipo)} · Periodo: ${DL(inp, 'per.' + inp.periodo)} · Modalidad: ${DL(inp, 'mod.' + inp.modalidad)}
 ${pais}
 - Marco de competencias: ${(MARCOS[inp.marco] || MARCOS.generico)[1]}
@@ -2863,6 +3111,7 @@ ${pais}
 - Bibliografía: ${p.bibMin ? `al menos ${p.bibMin[0]} obras básicas y ${p.bibMin[1]} complementarias` : 'entre 3 y 5 obras básicas y entre 2 y 4 complementarias'}
 - Metodología preferida: ${(METODOS.find(m => m[0] === inp.metodologia) || METODOS[0])[1]}
 - Idioma: escribe TODO el contenido en ${lg}, salvo los identificadores pedidos y las citas literales del documento oficial${inp.extra ? '\n- Indicaciones del docente (cúmplelas): ' + inp.extra : ''}`;
+  const lin = String(inp.lineamientos || '').trim() ? `\n\nMODELO EDUCATIVO Y LINEAMIENTOS DE LA INSTITUCIÓN (aplícalos en lo que te toca: enfoque pedagógico, metodologías, criterios e instrumentos de evaluación, terminología y apartados exigidos; si chocan con la ficha, prevalecen los lineamientos salvo en las citas literales del documento oficial; no los copies enteros):\n${String(inp.lineamientos).slice(0, 12000)}` : '';
   const ofic = inp.oficiales ? `\n\nDOCUMENTO OFICIAL (${p.oficial}). Usa literalmente, con sus códigos:\n${String(inp.oficiales).slice(0, 7000)}` : '\n\nNo se ha aportado el documento oficial.';
   const em = p.ementa ? (inp.ementa ? `\n\n${p.ementa.toUpperCase()} OFICIAL (no la cambies; todos sus temas deben estar en el temario):\n${String(inp.ementa).slice(0, 3000)}` : `\n\nNo hay ${p.ementa.toLowerCase()} oficial: ${id === 'ctx' ? 'rellena "ementa_propuesta".' : 'se usará una propuesta.'}`) : '';
   const req = Object.entries(inp.comp || {}).filter(([, v]) => v).map(([k]) => COMPROMISOS.find(c => c[0] === k)?.[1]).filter(Boolean);
@@ -2875,7 +3124,7 @@ ${pais}
     final: `\n- Bloques: ${J(arr(ctx.temario, 'bloques').map(b => ({numero: b.numero, titulo: b.titulo, horas: b.horas})))}\n- Instrumentos de evaluación: ${J(arr(ctx.evaluacion, 'instrumentos').map(x => ({instrumento: x.instrumento, peso: x.peso, tipo: x.tipo})))}\n- Bibliografía del docente: ${inp.biblio || 'no proporcionada'}`,
     inst: `\n- Descripción: ${ctx.contexto?.descripcion || ''}\n- Apartados pedidos: ${req.join(', ') || 'ninguno'}`
   };
-  return base + ficha + (extra[id] || '');
+  return base + ficha + lin + (extra[id] || '');
 }
 
 /* ── matriz de alineamiento ── */
@@ -3055,7 +3304,7 @@ const GLOS = [
 /* ── estado ── */
 const FORM_DEFAULT = () => ({pais: 'ES', asignatura: '', titulacion: '', creditos: 6, modoHoras: false, horasTot: 60, curso: '3', tipo: 'obl', periodo: 's2', modalidad: 'pres',
   hc: 25, pct: 40, sem: 15, credNombre: '', maxPeso: 60, escala: '', recup: '', asist: '', metodologia: 'magis', marco: 'rd822', idioma: 'es', idiomaAuto: true,
-  departamento: '', temario: '', biblio: '', oficiales: '', ementa: '', universidad: '', centro: '', codigo: '', cursoAcad: '2026-2027', profesorado: '', extra: '',
+  departamento: '', temario: '', biblio: '', oficiales: '', ementa: '', universidad: '', centro: '', codigo: '', cursoAcad: '2026-2027', profesorado: '', extra: '', lineamientos: '',
   comp: {ods: true, genero: true, ia: true, diversidad: true}});
 let S = {F: FORM_DEFAULT(), cur: null, guias: [], prompts: {}, migr: false};
 let ENVIO_OK = false, running = false, run = null, editing = false;
@@ -3082,7 +3331,7 @@ $('navNext').onclick = () => {
   if (step === 2) { if (run && run.failed) return pipeline(); if (S.cur) return go(3); }
   if (step === 3) {
     if (S.cur?._demo) return go(1);
-    const k = ['universidad', 'centro', 'cursoAcad', 'pais', 'hc', 'pct', 'sem', 'credNombre', 'maxPeso', 'escala', 'recup', 'asist', 'marco', 'idioma', 'idiomaAuto', 'modoHoras'];
+    const k = ['universidad', 'centro', 'cursoAcad', 'lineamientos', 'pais', 'hc', 'pct', 'sem', 'credNombre', 'maxPeso', 'escala', 'recup', 'asist', 'marco', 'idioma', 'idiomaAuto', 'modoHoras'];
     const keep = Object.fromEntries(k.map(x => [x, S.F[x]])); S.F = {...FORM_DEFAULT(), ...keep}; guarda(); toast(t('Formulario listo para otra asignatura (se conservan la universidad y el país)')); go(1);
   }
 };
@@ -3118,7 +3367,7 @@ function cargaEjemplo(i) {
 /* ══════════ FORMULARIO ══════════ */
 const CAMPOS = {fAsignatura: 'asignatura', fTitulacion: 'titulacion', fCreditos: 'creditos', fHorasTot: 'horasTot', fTemario: 'temario', fBiblio: 'biblio', fDepartamento: 'departamento',
   fMarco: 'marco', fIdioma: 'idioma', fOficiales: 'oficiales', fEmenta: 'ementa', fUniversidad: 'universidad', fCentro: 'centro', fCodigo: 'codigo', fCursoAcad: 'cursoAcad',
-  fProfesorado: 'profesorado', fExtra: 'extra', fHc: 'hc', fPct: 'pct', fSem: 'sem', fCredNombre: 'credNombre', fMaxPeso: 'maxPeso', fEscala: 'escala', fRecup: 'recup', fAsist: 'asist'};
+  fProfesorado: 'profesorado', fExtra: 'extra', fLineamientos: 'lineamientos', fHc: 'hc', fPct: 'pct', fSem: 'sem', fCredNombre: 'credNombre', fMaxPeso: 'maxPeso', fEscala: 'escala', fRecup: 'recup', fAsist: 'asist'};
 const NUM = new Set(['creditos', 'horasTot', 'hc', 'pct', 'sem', 'maxPeso']);
 Object.entries(CAMPOS).forEach(([id, k]) => { const el = $(id); el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
   S.F[k] = NUM.has(k) ? (parseFloat(String(el.value).replace(',', '.')) || '') : el.value; if (k === 'idioma') S.F.idiomaAuto = false;
@@ -3143,9 +3392,13 @@ function pintaForm() {
     <li>${esc(t('Escala'))}: ${esc(ev('escala') ? t(ev('escala')) : t('la de tu institución (indícala)'))}</li>
     <li>${esc(t('Recuperación'))}: ${esc(ev('recup') ? t(ev('recup')) : t('la de tu institución'))}</li>${ev('asist') ? `<li>${esc(t('Asistencia'))}: ${esc(t(ev('asist')))}</li>` : ''}
     ${p.ementa ? `<li>${esc(t('Incluye «{0}» oficial', t(p.ementa)))}</li>` : ''}${p.obj ? `<li>${esc(t('Objetivo general y objetivos específicos'))}</li>` : ''}</ul>`;
+  f.nivel = nivelDe(f); const posg = esPosg(f.nivel);
   $$('.seg[data-f]').forEach(el => { const k = el.dataset.f;
-    el.innerHTML = SEGS[k].map(v => `<button type="button" data-v="${v}" aria-pressed="${f[k] === v}">${esc(segL(k, v))}</button>`).join('');
-    el.querySelectorAll('button').forEach(b => b.onclick = () => { f[k] = b.dataset.v; guarda(); pintaForm(); }); });
+    el.innerHTML = (k === 'curso' ? CURSOS_ANIO : SEGS[k]).map(v => `<button type="button" data-v="${v}" aria-pressed="${f[k] === v}">${esc(segL(k, v))}</button>`).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => { f[k] = b.dataset.v;
+      if (k === 'nivel') f.curso = esPosg(f.nivel) ? f.nivel : (CURSOS_ANIO.includes(f.curso) ? f.curso : '1');
+      guarda(); pintaForm(); }); });
+  $('boxCurso').classList.toggle('hidden', posg);
   $('metoGrid').innerHTML = METODOS.map(m => `<button type="button" data-m="${m[0]}" aria-pressed="${f.metodologia === m[0]}"><b>${esc(t(m[1]))}</b><span>${esc(t(m[2]))}</span></button>`).join('');
   $$('#metoGrid [data-m]').forEach(b => b.onclick = () => { f.metodologia = b.dataset.m; guarda(); pintaForm(); });
   const ms = [...new Set([...p.marcos, ...Object.keys(MARCOS)])];
@@ -3170,7 +3423,7 @@ function resumen() {
   $('sPreL').textContent = t('con docente ({0} %)', h.pct); $('credLbl').textContent = `(${credNombre(f) || t('créditos')} · ${h.hc} h)`;
   const items = [[!!f.asignatura.trim(), t('Nombre de la asignatura')], [!!f.titulacion.trim(), t('Titulación')], [!!f.oficiales.trim(), t('Documento oficial (recomendado)')]];
   if (p.ementa) items.push([!!String(f.ementa).trim(), t('«{0}» oficial', t(p.ementa))]);
-  items.push([!!(f.universidad.trim() || f.profesorado.trim()), t('Identificación y profesorado')], [!!f.temario.trim(), t('Temario propio (opcional)')]);
+  items.push([!!(f.universidad.trim() || f.profesorado.trim()), t('Identificación y profesorado')], [!!f.temario.trim(), t('Temario propio (opcional)')], [!!String(f.lineamientos || '').trim(), t('Lineamientos de la institución (opcional)')]);
   if (f.pais === 'INT') items.push([!!String(f.escala).trim(), t('Escala de calificación (modo genérico)')]);
   $('checks').innerHTML = items.map(([on, tx]) => `<li class="${on ? 'on' : ''}"><span class="ck">${on ? ico('check') : ''}</span>${esc(tx)}</li>`).join('');
   $('docName').textContent = t('Se titulará «{0}», en {1}.', DL(d, 'doc.' + p.doc), t(LENGUAS[f.idioma]?.[0] || '').toLowerCase());
@@ -3204,7 +3457,7 @@ $('envioSi').onclick = () => cierraEnvio(true); $('envioNo').onclick = () => cie
 function inputsDe(f) {
   let masks = 0; const sc = s => { const r = scrub(s || ''); masks += r.n; return r.t; };
   const inp = {...structuredClone(f), asignatura: String(f.asignatura).trim(), titulacion: String(f.titulacion).trim(), creditos: parseFloat(f.creditos) || 0, horas: hoursOf(f)};
-  ['oficiales', 'ementa', 'temario', 'biblio', 'extra', 'departamento'].forEach(k => inp[k] = sc(inp[k]));
+  ['oficiales', 'ementa', 'temario', 'biblio', 'extra', 'departamento', 'lineamientos'].forEach(k => inp[k] = sc(inp[k]));
   delete inp.profesorado; delete inp.idiomaAuto;
   inp.model = PROV[getProv()].n + ' · ' + getMod();
   return {inp, masks};
@@ -3479,6 +3732,13 @@ async function leeFichero(file) {
   } catch (e) { $('impMsg').textContent = e.message || t('No se pudo abrir el archivo. Prueba a copiar y pegar el texto.'); }
 }
 $('impFile').onchange = e => leeFichero(e.target.files[0]);
+$('fileLin').onchange = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  $('linMsg').textContent = t('Leyendo {0}…', file.name);
+  try { const r = await extrae(file), tx = String(r.texto || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (!tx) { $('linMsg').textContent = t('No se ha podido leer texto. Si es un PDF escaneado, copia y pega el texto abajo.'); return; }
+    S.F.lineamientos = tx; $('fLineamientos').value = tx; guarda(); resumen();
+    $('linMsg').textContent = tx.length > 12000 ? t('Leído: {0} ({1} caracteres). Solo se enviarán los primeros 12 000: deja lo esencial.', file.name, nf(tx.length)) : t('Leído: {0} ({1} caracteres).', file.name, nf(tx.length));
+  } catch (err) { $('linMsg').textContent = err.message || t('No se pudo abrir el archivo. Prueba a copiar y pegar el texto.'); } };
 ['dragenter', 'dragover'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', e => leeFichero(e.dataTransfer.files[0]));
@@ -3487,13 +3747,13 @@ $('btnImpGo').onclick = async () => {
   if (!pideClave()) return;
   const {t: tx, n} = scrub(raw.slice(0, 60000));   // «t» de scrub es el texto enmascarado (no la función de traducción)
   const prompt = `Extrae de este documento universitario (guía docente, sílabo, programa, plano de ensino, ficha o documento oficial de un título) los datos de UNA asignatura y devuelve SOLO un JSON:
-{"pais":"","asignatura":"","titulacion":"","creditos":0,"carga_horaria":0,"curso":"","tipo":"","periodo":"","modalidad":"","universidad":"","centro":"","codigo":"","curso_academico":"","departamento":"","competencias_oficiales":"","ementa":"","temario":"","bibliografia":"","metodologia":"","idioma":"","escala":"","recuperacion":"","asistencia":""}
+{"pais":"","asignatura":"","titulacion":"","creditos":0,"carga_horaria":0,"nivel":"","curso":"","tipo":"","periodo":"","modalidad":"","universidad":"","centro":"","codigo":"","curso_academico":"","departamento":"","competencias_oficiales":"","ementa":"","temario":"","bibliografia":"","metodologia":"","idioma":"","escala":"","recuperacion":"","asistencia":""}
 Reglas:
 - "pais": uno de ${PAISES.join(', ')} según la universidad (INT si no se sabe o es de otro país).
 - "competencias_oficiales": copia LITERALMENTE las competencias y los resultados de aprendizaje con sus códigos, uno por línea.
 - "ementa": copia LITERALMENTE la ementa, la sumilla o los contenidos mínimos oficiales si aparecen.
 - "temario": un tema por línea. "bibliografia": una referencia por línea. "carga_horaria": horas totales si el documento las da en horas.
-- "curso": uno de ${SEGS.curso.join(', ')} (pg = posgrado). "tipo": bas, obl u opt. "periodo": s1, s2 o anual. "modalidad": pres, semi u online.
+- "nivel": tec (técnico superior o tecnológico), grado (grado, licenciatura o ingeniería), pg (posgrado: maestría, especialización, máster) o doc (doctorado). "curso": el año, de 1 a 6 (o pg/doc). "tipo": bas, obl u opt. "periodo": s1 o s2 (semestres), c1, c2 o c3 (régimen de tres cuatrimestres al año) o anual. "modalidad": pres, semi u online.
 - "metodologia": uno de ${METODOS.map(m => m[0]).join(', ')}, o "". "idioma": uno de ${Object.keys(LENGUAS).join(', ')}.
 - "escala", "recuperacion", "asistencia": como los describa el documento, o "".
 - Si un dato no aparece, deja "" o 0. No inventes nada. Si hay varias asignaturas, usa la primera.
@@ -3509,6 +3769,8 @@ ${tx}`;
     put('asignatura', x.asignatura); put('titulacion', x.titulacion); put('creditos', parseFloat(x.creditos) || 0);
     if (parseFloat(x.carga_horaria) > 0 && PERFILES[f.pais].horas) { f.modoHoras = true; f.horasTot = parseFloat(x.carga_horaria); }
     ['curso', 'tipo', 'periodo', 'modalidad'].forEach(k => { if (SEGS[k].includes(x[k])) f[k] = x[k]; });
+    if (SEGS.nivel.includes(x.nivel)) f.nivel = x.nivel; else if (SEGS.curso.includes(x.curso)) delete f.nivel;
+    f.nivel = nivelDe(f); if (esPosg(f.nivel)) f.curso = f.nivel; else if (!CURSOS_ANIO.includes(f.curso)) f.curso = '1';
     if (METODOS.some(m => m[0] === x.metodologia)) f.metodologia = x.metodologia;
     if (LENGUAS[x.idioma]) { f.idioma = x.idioma; f.idiomaAuto = false; }
     ['universidad', 'centro', 'codigo', 'departamento', 'ementa', 'escala'].forEach(k => put(k, x[k]));
